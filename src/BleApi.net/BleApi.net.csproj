@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <PackageId>BleApi.net</PackageId>
+    <Description>Types GATT et accès aux API Bluetooth Low Energy natives de Windows pour .NET.</Description>
+    <PackageTags>Bluetooth;BLE;GATT;Windows</PackageTags>
+  </PropertyGroup>
+</Project>

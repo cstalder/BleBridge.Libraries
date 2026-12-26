@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>netstandard2.1</TargetFrameworks>
+		<Nullable>enable</Nullable>
+		<LangVersion>preview</LangVersion>
+		<Company>InfoSta</Company>
+	</PropertyGroup>
+
+  <ItemGroup>
+	<ProjectReference Include="..\BleApi.net\BleApi.net.csproj" />
+  </ItemGroup>	
+	
+</Project>

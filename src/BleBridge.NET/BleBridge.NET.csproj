@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks>netstandard2.1</TargetFrameworks>
+		<Nullable>enable</Nullable>
+		<LangVersion>preview</LangVersion>
+		<Company>InfoSta</Company>
+	</PropertyGroup>
+	<ItemGroup>
+	  <Compile Remove="SmartCard\**" />
+	  <EmbeddedResource Remove="SmartCard\**" />
+	  <None Remove="SmartCard\**" />
+	</ItemGroup>
+	<ItemGroup>
+		<InternalsVisibleTo Include="BleBridge.NET.Test" />
+	</ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="System.Threading.Thread" Version="4.3.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\BleApi.Discover.net\BleApi.Discover.net.csproj" />
+	  <ProjectReference Include="..\BleApi.net\BleApi.net.csproj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Api\" />
+	</ItemGroup>
+</Project>
