@@ -15,4 +15,4 @@ foreach (var device in SetupApiHelper.GetAllBLEDevices(bleInterface))
 }
 ```
 
-The GUID identifies the Windows BLE device interface class. Each [BthLeDeviceInfo](DataContracts/BthLeDeviceInfo.cs) includes the interface path and the device properties available from Windows. To open a session for one of these devices, pass its discovery result to the [InfoStaDev provider](../BleBridge.Net.InfoStaDev/README.md).
+The GUID identifies the Windows BLE device interface class. Each [BthLeDeviceInfo](src/DataContracts/BthLeDeviceInfo.cs) includes the interface path and the device properties available from Windows. To open a session for one of these devices, pass its discovery result to the [InfoStaDev provider](../BleBridge.Net.InfoStaDev/README.md).

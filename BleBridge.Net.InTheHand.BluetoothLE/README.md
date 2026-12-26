@@ -20,7 +20,7 @@ if (await device.InitializeAsync())
     Console.WriteLine($"{device.Services.Count} services discovered");
 ```
 
-Replace `My sensor` with the advertised device name. [BleDeviceInTheHand](BleDevice/BleDeviceInTheHand.cs) discovers primary GATT services during initialization and clears its local service list when the backend reports a disconnection. To print discovered devices and UUIDs to the console, call `BledDevicesHelper.ShowTheAllBleDevicesAsync()`.
+Replace `My sensor` with the advertised device name. [BleDeviceInTheHand](src/BleDevice/BleDeviceInTheHand.cs) discovers primary GATT services during initialization and clears its local service list when the backend reports a disconnection. To print discovered devices and UUIDs to the console, call `BledDevicesHelper.ShowTheAllBleDevicesAsync()`.
 
 ## Dependencies
 

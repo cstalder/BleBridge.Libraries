@@ -17,8 +17,8 @@
 	  <PackageReference Include="System.Threading.Thread" Version="4.3.0" />
 	</ItemGroup>
 	<ItemGroup>
-	  <ProjectReference Include="..\BleApi.Discover.net\BleApi.Discover.net.csproj" />
-	  <ProjectReference Include="..\BleApi.net\BleApi.net.csproj" />
+	  <ProjectReference Include="..\..\BleApi.Discover.net\src\BleApi.Discover.net.csproj" />
+	  <ProjectReference Include="..\..\BleApi.net\src\BleApi.net.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 	  <Folder Include="Api\" />

@@ -20,4 +20,4 @@ if (await device.InitializeAsync())
     Console.WriteLine($"{device.Services.Count} services discovered");
 ```
 
-Replace `My sensor` with the name reported by Windows. Checking the discovery result lets the application handle a missing device before opening a session. [BLEDevice](BleDevice/BLEDevice.cs) opens the device to discover its services. Its `IsConnectedAsync()` method reports the initialization state recorded by the provider. The `using` declaration disposes the session and its services at the end of the scope.
+Replace `My sensor` with the name reported by Windows. Checking the discovery result lets the application handle a missing device before opening a session. [BLEDevice](src/BleDevice/BLEDevice.cs) opens the device to discover its services. Its `IsConnectedAsync()` method reports the initialization state recorded by the provider. The `using` declaration disposes the session and its services at the end of the scope.

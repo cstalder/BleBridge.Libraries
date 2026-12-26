@@ -8,7 +8,7 @@
 	</PropertyGroup>
 
   <ItemGroup>
-	<ProjectReference Include="..\BleApi.net\BleApi.net.csproj" />
+	<ProjectReference Include="..\..\BleApi.net\src\BleApi.net.csproj" />
   </ItemGroup>	
 	
 </Project>

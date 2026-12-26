@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BleBridge.NET\BleBridge.NET.csproj" />
+    <ProjectReference Include="..\..\BleBridge.NET\src\BleBridge.NET.csproj" />
   </ItemGroup>
 
 </Project>
