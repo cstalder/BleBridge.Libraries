@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="BleBridgeExplorerMaui.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:BleBridgeExplorerMaui.Models"
+    xmlns:viewmodels="clr-namespace:BleBridgeExplorerMaui.ViewModels"
+    Title="HomePage"
+    x:DataType="viewmodels:HomePageViewModel">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="DeviceItemTemplate" x:DataType="models:DeviceModel">
+                <Frame
+                    Margin="10"
+                    Padding="10"
+                    BorderColor="Gray"
+                    CornerRadius="10">
+                    <VerticalStackLayout>
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            Text="{Binding Name}" />
+                        <Label FontSize="14" Text="{Binding Address, StringFormat='Address BT : {0}'}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding ServiceNames}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="models:BleService">
+                                    <HorizontalStackLayout>
+                                        <Label FontSize="14" Text="{Binding Name}" TextColor="LightGray" />
+                                        <Label FontSize="14" Text="{Binding Uuid}" TextColor="LightGray" />
+                                    </HorizontalStackLayout>
+
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Frame>
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <CollectionView
+        Margin="10"
+        HorizontalOptions="FillAndExpand"
+        ItemTemplate="{StaticResource DeviceItemTemplate}"
+        ItemsSource="{Binding BleDevices}">
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout
+                HorizontalItemSpacing="15"
+                Orientation="Vertical"
+                Span="2"
+                VerticalItemSpacing="15" />
+        </CollectionView.ItemsLayout>
+    </CollectionView>
+</ContentPage>
