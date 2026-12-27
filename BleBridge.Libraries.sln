@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HeartRateWpf", "Samples\Hea
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "HeartRateConsoleCPP", "Samples\HeartRateConsoleCPP\HeartRateConsoleCPP.vcxproj", "{2A91CFE6-6540-4EB3-8008-028EF168BD96}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ListBLEDevicesWithName", "Samples\ListBLEDevicesWithName\ListBLEDevicesWithName.vcxproj", "{D4CD7155-39F1-4827-9614-5D90DDC21AB6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,18 @@ Global
 		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Debug|Any CPU.Build.0 = Debug|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Debug|x64.ActiveCfg = Debug|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Debug|x64.Build.0 = Debug|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Debug|x86.ActiveCfg = Debug|Win32
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Debug|x86.Build.0 = Debug|Win32
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|Any CPU.ActiveCfg = Release|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|Any CPU.Build.0 = Release|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|x64.ActiveCfg = Release|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|x64.Build.0 = Release|x64
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|x86.ActiveCfg = Release|Win32
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|x86.Build.0 = Release|Win32
 		{2A91CFE6-6540-4EB3-8008-028EF168BD96}.Debug|Any CPU.ActiveCfg = Debug|x64
 		{2A91CFE6-6540-4EB3-8008-028EF168BD96}.Debug|Any CPU.Build.0 = Debug|x64
 		{2A91CFE6-6540-4EB3-8008-028EF168BD96}.Debug|x64.ActiveCfg = Debug|x64
@@ -146,6 +160,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{D4CD7155-39F1-4827-9614-5D90DDC21AB6} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{2A91CFE6-6540-4EB3-8008-028EF168BD96} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{357DCA2E-8DF4-408E-BD6A-56C0328E315A} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{8C78272F-7106-4304-8F08-B3AB7EA6162E} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}

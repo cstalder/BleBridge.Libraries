@@ -17,3 +17,4 @@ dotnet run --project Samples/HeartRateWpf -c KettlerLocal
 ```
 
 Debug and Release use InfoStaDev. KettlerLocal requires the private BleBridge.Net.Kettler checkout alongside this repository and its BleBridge.NET package dependencies. Turn on the configured sensor before launching the Kettler adapter. Close the first session before switching providers. The private binary is copied to the KettlerLocal output for local testing.
+- [ListBLEDevicesWithName](ListBLEDevicesWithName/ListBLEDevicesWithName.vcxproj) is a native C++ console sample that lists nearby BLE devices and their Windows friendly names.
