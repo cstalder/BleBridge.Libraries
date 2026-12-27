@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "BleBridge.Libraries.sln",
+    "projects": [
+      "BleApi.Discover.net\\src\\BleApi.Discover.net.csproj",
+      "BleApi.net\\src\\BleApi.net.csproj",
+      "BleBridge.Net.InfoStaDev\\src\\BleBridge.Net.InfoStaDev.csproj",
+      "BleBridge.Net.InTheHand.BluetoothLE\\src\\BleBridge.Net.InTheHand.BluetoothLE.csproj",
+      "BleBridge.NET\\src\\BleBridge.NET.csproj"
+    ]
+  }
+}

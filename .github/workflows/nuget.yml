@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - run: dotnet build BleBridge.Libraries.sln -c Release -p:RepositoryUrl=https://github.com/${{ github.repository }}
+      - run: dotnet build BleBridge.Packages.slnf -c Release -p:RepositoryUrl=https://github.com/${{ github.repository }}
       - uses: actions/upload-artifact@v4
         with:
           name: nuget-packages
