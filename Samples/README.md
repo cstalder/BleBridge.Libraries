@@ -20,3 +20,7 @@ Debug and Release use InfoStaDev. KettlerLocal requires the private BleBridge.Ne
 - [ListBLEDevicesWithName](ListBLEDevicesWithName/ListBLEDevicesWithName.vcxproj) is a native C++ console sample that lists nearby BLE devices and their Windows friendly names.
 - [BleExplorerMaui](BleExplorerMaui/BleExplorerMaui.csproj) is a .NET MAUI app that scans and inspects BLE GATT services with Plugin.BLE.
 - [BleBridgeExplorerMaui](BleBridgeExplorerMaui/BleBridgeExplorerMaui.csproj) explores BLE devices through the BleBridge InfoStaDev provider in a .NET MAUI app.
+
+- [ListDeviceConsole](ListDeviceConsole/ListDeviceConsole.csproj) lists BLE devices using the Windows Bluetooth API and lists Windows BLE device names through the Windows Bluetooth API.
+- [Plugin.BleExplorer](Plugin.BleExplorer/Plugin.BleExplorer.csproj) is a WPF sample that scans nearby devices and displays their GATT services and characteristics using InTheHand.BluetoothLE and BleBridge.NET.
+
