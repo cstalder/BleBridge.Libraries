@@ -21,7 +21,9 @@
                             FontSize="18"
                             HorizontalTextAlignment="Center"
                             Text="{Binding Name}" />
-                        <Label FontSize="14" Text="{Binding Address, StringFormat='Address BT : {0}'}" />
+                        <Label FontSize="14" Text="{Binding Address, StringFormat='ID : {0}'}" />
+                        <Button Text="Lire les services" Command="{Binding LoadServicesCommand}" />
+                        <Label Text="{Binding Status}" />
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding ServiceNames}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="models:BleService">
@@ -43,6 +45,9 @@
         HorizontalOptions="FillAndExpand"
         ItemTemplate="{StaticResource DeviceItemTemplate}"
         ItemsSource="{Binding BleDevices}">
+        <CollectionView.EmptyView>
+            <Label Text="{Binding ScanStatus}" />
+        </CollectionView.EmptyView>
         <CollectionView.ItemsLayout>
             <GridItemsLayout
                 HorizontalItemSpacing="15"

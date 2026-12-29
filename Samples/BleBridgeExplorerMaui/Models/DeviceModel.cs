@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System.Collections.ObjectModel;
-using BleApi.Discover.net.DataContracts;
-using BleBridge.NET.BleDevice;
-using BleBridge.Net.InfoStaDev.BleDevice;
+using BleBridge.Net.InTheHand.BluetoothLE.BleDevice;
+using InTheHand.Bluetooth;
+using CommunityToolkit.Mvvm.Input;
 
 namespace BleBridgeExplorerMaui.Models
 {
@@ -12,31 +12,42 @@ namespace BleBridgeExplorerMaui.Models
         [ObservableProperty] private Guid _uuid;
     }
 
-    public class DeviceModel : ObservableObject
+    public partial class DeviceModel : ObservableObject
     {
-        private readonly BthLeDeviceInfo _info;
-        private readonly BLEDevice _device;
+        private readonly BluetoothDevice _device;
         private readonly ObservableCollection<BleService> _serviceNames = new ObservableCollection<BleService>();
 
-        public DeviceModel(BthLeDeviceInfo info)
+        public DeviceModel(BluetoothDevice device)
         {
-            _info = info;
-            _device = new BLEDevice(info);
+            _device = device;
         }
 
-        public string Name => _info.PropertyFriendlyName;
+        public string Name => string.IsNullOrWhiteSpace(_device.Name) ? "Sans nom" : _device.Name;
 
-        public string Address => _info.PropertyBTAddress;
+        public string Address => _device.Id.ToString();
 
         public ObservableCollection<BleService> ServiceNames => _serviceNames;
 
-        public async Task InitializeAsync()
+        [ObservableProperty] private string _status = string.Empty;
+
+        [RelayCommand]
+        private async Task LoadServicesAsync()
         {
-            await _device.InitializeAsync();
-            _device.Services.ForEach(s =>
+            Status = "Lecture des services…";
+            _serviceNames.Clear();
+            try
             {
-                _serviceNames.Add(new BleService() { Name = s.Name, Uuid = s.CharacteristicUuid });
-            });
+                using var device = new BleDeviceInTheHand(_device);
+                await device.InitializeAsync();
+                foreach (var service in device.Services)
+                    _serviceNames.Add(new BleService { Name = service.Name, Uuid = service.CharacteristicUuid });
+
+                Status = _serviceNames.Count == 0 ? "Aucun service trouvé." : string.Empty;
+            }
+            catch (Exception ex)
+            {
+                Status = ex.Message;
+            }
         }
     }
 }

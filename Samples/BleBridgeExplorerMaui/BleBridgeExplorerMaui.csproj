@@ -82,7 +82,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\BleBridge.Net.InfoStaDev\src\BleBridge.Net.InfoStaDev.csproj" />
+	  <ProjectReference Include="..\..\BleBridge.Net.InTheHand.BluetoothLE\src\BleBridge.Net.InTheHand.BluetoothLE.csproj" />
 	  <ProjectReference Include="..\..\BleBridge.NET\src\BleBridge.NET.csproj" />
 	</ItemGroup>
 

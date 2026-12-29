@@ -18,7 +18,7 @@ public class BleGattCharacteristic : IBLEGattCharacteristic
     #region Private Fields
 
     private readonly GattCharacteristic _characteristic;
-    private BLEGattValueChangedEventHandler _notifyEvent;
+    private BLEGattValueChangedEventHandler? _notifyEvent;
 
     #endregion
 
@@ -150,6 +150,8 @@ public class BleGattCharacteristic : IBLEGattCharacteristic
 
     public void Dispose()
     {
-        throw new NotImplementedException();
+        _characteristic.CharacteristicValueChanged -= characteristic_CharacteristicValueChanged;
+        _notificationActive = false;
+        _notifyEvent = null;
     }
 }

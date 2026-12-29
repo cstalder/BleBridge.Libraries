@@ -1,6 +1,5 @@
 ﻿using System.Collections.ObjectModel;
-using BleApi.Discover.net;
-using BleBridge.NET;
+using InTheHand.Bluetooth;
 using BleBridgeExplorerMaui.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -12,16 +11,27 @@ internal class HomePageViewModel : ObservableObject, IHomePageViewModel
     {
         BleDevices = new ObservableCollection<DeviceModel>();
     }
+    private string _scanStatus = string.Empty;
+    public string ScanStatus
+    {
+        get => _scanStatus;
+        private set => SetProperty(ref _scanStatus, value);
+    }
+
     public async Task InitializeAsync()
     {
+        ScanStatus = "Recherche des appareils Bluetooth…";
         try
         {
-            await Task.Run(() => BledDevicesHelper.GetBluetoothLightEnergieDevices()
-                                                  .ForEach(c => BleDevices.Add(new DeviceModel(c))));
+            var devices = await Bluetooth.ScanForDevicesAsync();
+            BleDevices.Clear();
+            foreach (var device in devices)
+                BleDevices.Add(new DeviceModel(device));
+            ScanStatus = BleDevices.Count == 0 ? "Aucun appareil détecté." : string.Empty;
         }
         catch (Exception e)
         {
-            Console.WriteLine(e);
+            ScanStatus = $"Échec de la recherche Bluetooth : {e.Message}";
         }
 
         OnPropertyChanged(nameof(BleDevices));
