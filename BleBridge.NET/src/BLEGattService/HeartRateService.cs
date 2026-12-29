@@ -46,40 +46,37 @@ namespace BleBridge.NET.BLEGattService
         /// </value>
         public async Task<short> PulseAsync()
         {
-            short num;
-            byte[] buffer = await _heartRateMeasurementCharacteristic.GetValueAsync(true);
-            if ((byte)(buffer[0] & 1) != 0)
-            {
-                num = (short)(buffer[1] * 0x100 + buffer[2]);
-            }
-            else
-            {
-                num = buffer[1];
-            }
-
-            return num;
+            var buffer = await _heartRateMeasurementCharacteristic.GetValueAsync(true);
+            return ParsePulse(buffer);
         }
 
-        /// <summary>
-        /// Gets the pulse.
-        /// </summary>
-        /// <value>
-        /// The pulse.
-        /// </value>
+        internal static short ParsePulse(byte[] buffer)
+        {
+            if (buffer == null || buffer.Length < 2)
+                throw new FormatException("Missing heart rate value.");
+            if ((buffer[0] & 1) == 0)
+                return buffer[1];
+            if (buffer.Length < 3)
+                throw new FormatException("Incomplete 16-bit heart rate.");
+
+            return checked((short)(buffer[1] | (buffer[2] << 8)));
+        }
+
         public async Task<short> SensorLocationAsync()
         {
-            short num;
-            byte[] buffer = await _bodySensorLocationCharacteristic.GetValueAsync(true);
-            if ((byte)(buffer[0] & 1) != 0)
-            {
-                num = (short)(buffer[1] * 0x100 + buffer[2]);
-            }
-            else
-            {
-                num = buffer[1];
-            }
+            if (_bodySensorLocationCharacteristic == null)
+                throw new NotSupportedException("Body sensor location is unavailable.");
 
-            return num;
+            var buffer = await _bodySensorLocationCharacteristic.GetValueAsync(true);
+            return ParseSensorLocation(buffer);
+        }
+
+        internal static short ParseSensorLocation(byte[] buffer)
+        {
+            if (buffer == null || buffer.Length != 1)
+                throw new FormatException("Expected one byte for body sensor location.");
+
+            return buffer[0];
         }
 
         protected override async Task LoadCharacteristicsAsync()

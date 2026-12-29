@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers.Binary;
 using System.Text;
 
 namespace BleApi.NET
@@ -28,22 +29,14 @@ namespace BleApi.NET
 
         public static uint IntFromBytes(byte[] buf)
         {
-            if ((buf != null) && (buf.Length >= 4))
-            {
-                return ((uint)((((buf[3] * 0x1000000) +
-                                 (buf[2] * 0x10000)) +
-                                (buf[1] * 0x100)) + buf[0]));
-            }
-            return 0;
+            BinaryPrimitives.TryReadUInt32LittleEndian(buf, out uint value);
+            return value;
         }
 
         public static ushort ShortFromBytes(byte[] buf)
         {
-            if ((buf != null) && (buf.Length >= 2))
-            {
-                return (ushort)((buf[1] * 0x100) + buf[0]);
-            }
-            return 0;
+            BinaryPrimitives.TryReadUInt16LittleEndian(buf, out ushort value);
+            return value;
         }
 
         #endregion

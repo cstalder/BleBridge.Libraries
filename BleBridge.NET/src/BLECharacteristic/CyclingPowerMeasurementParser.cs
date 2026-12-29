@@ -19,18 +19,20 @@ namespace BleBridge.NET.BLECharacteristic
             // Bit 0: Pedal Power Balance Present
             if ((flags & (1 << 0)) != 0)
             {
+                if (index >= data.Length)
+                    throw new ArgumentException("Missing pedal power balance.", nameof(data));
                 measurement.PedalPowerBalance = data[index++];
             }
 
-            // Bit 1: Accumulated Torque Present
-            if ((flags & (1 << 1)) != 0)
+            // Bit 2: Accumulated Torque Present
+            if ((flags & (1 << 2)) != 0)
             {
                 measurement.AccumulatedTorque = BitConverter.ToUInt16(data, index);
                 index += 2;
             }
 
-            // Bit 2: Wheel Revolution Data Present
-            if ((flags & (1 << 2)) != 0)
+            // Bit 4: Wheel Revolution Data Present
+            if ((flags & (1 << 4)) != 0)
             {
                 measurement.CumulativeWheelRevolutions = BitConverter.ToUInt32(data, index);
                 index += 4;
@@ -38,8 +40,8 @@ namespace BleBridge.NET.BLECharacteristic
                 index += 2;
             }
 
-            // Bit 3: Crank Revolution Data Present
-            if ((flags & (1 << 3)) != 0)
+            // Bit 5: Crank Revolution Data Present
+            if ((flags & (1 << 5)) != 0)
             {
                 measurement.CumulativeCrankRevolutions = BitConverter.ToUInt16(data, index);
                 index += 2;
@@ -47,26 +49,24 @@ namespace BleBridge.NET.BLECharacteristic
                 index += 2;
             }
 
-            // Bit 4: Extreme Force Magnitudes Present
-            if ((flags & (1 << 4)) != 0)
+            // Bit 6: Extreme Force Magnitudes Present
+            if ((flags & (1 << 6)) != 0)
             {
-                if (data.Length >= index + 4)
-                {
-                    measurement.ExtremeForceMin = BitConverter.ToInt16(data, index);
-                    index += 2;
-                    measurement.ExtremeForceMax = BitConverter.ToInt16(data, index);
-                    index += 2;
-                }
+                measurement.ExtremeForceMax = BitConverter.ToInt16(data, index);
+                measurement.ExtremeForceMin = BitConverter.ToInt16(data, index + 2);
+                index += 4;
             }
 
-            // Bit 9: Accumulated Energy Present
-            if ((flags & (1 << 9)) != 0)
-            {
+            // Skip fields not exposed by the model before reading accumulated energy.
+            if ((flags & (1 << 7)) != 0) index += 4; // Extreme torque magnitudes
+            if ((flags & (1 << 8)) != 0) index += 3; // Packed angles
+            if ((flags & (1 << 9)) != 0) index += 2; // Top dead spot
+            if ((flags & (1 << 10)) != 0) index += 2; // Bottom dead spot
+            if (index > data.Length)
+                throw new ArgumentException("Truncated cycling power measurement.", nameof(data));
+
+            if ((flags & (1 << 11)) != 0)
                 measurement.AccumulatedEnergy = BitConverter.ToUInt16(data, index);
-                index += 2;
-            }
-
-            // Autres champs optionnels (bits 4–8) peuvent être ajoutés ici si nécessaires
 
             return measurement;
         }

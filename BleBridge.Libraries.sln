@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.0.31903.59
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BleApi.Discover.net", "BleApi.Discover.net\src\BleApi.Discover.net.csproj", "{E83F467D-8FE4-4ACB-9B22-2A1ABFFC88DD}"
 EndProject
@@ -32,6 +32,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Plugin.BleExplorer", "Samples\Plugin.BleExplorer\Plugin.BleExplorer.csproj", "{10FAB283-37DD-4822-A3A3-4AFF53683817}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ListDeviceConsole", "Samples\ListDeviceConsole\ListDeviceConsole.csproj", "{C67A3FE0-6E28-4020-8139-1BFF6CCDA8D9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BleBridge.Tests", "Tests\BleBridge.Tests.csproj", "{AF3A55B4-775B-497F-99E4-4E21768474F2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{EACCF336-706A-3CB5-E4BE-39C40D0F7B46}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -165,6 +171,7 @@ Global
 		{D4CD7155-39F1-4827-9614-5D90DDC21AB6}.Release|x86.Build.0 = Release|Win32
 		{181EE618-0F52-4727-8956-F75C50712DEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{181EE618-0F52-4727-8956-F75C50712DEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{181EE618-0F52-4727-8956-F75C50712DEC}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{181EE618-0F52-4727-8956-F75C50712DEC}.Debug|x64.ActiveCfg = Debug|Any CPU
 		{181EE618-0F52-4727-8956-F75C50712DEC}.Debug|x64.Build.0 = Debug|Any CPU
 		{181EE618-0F52-4727-8956-F75C50712DEC}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -177,6 +184,7 @@ Global
 		{181EE618-0F52-4727-8956-F75C50712DEC}.Release|x86.Build.0 = Release|Any CPU
 		{401A845E-7BC7-4D6C-8649-4431E6622BDF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{401A845E-7BC7-4D6C-8649-4431E6622BDF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{401A845E-7BC7-4D6C-8649-4431E6622BDF}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{401A845E-7BC7-4D6C-8649-4431E6622BDF}.Debug|x64.ActiveCfg = Debug|Any CPU
 		{401A845E-7BC7-4D6C-8649-4431E6622BDF}.Debug|x64.Build.0 = Debug|Any CPU
 		{401A845E-7BC7-4D6C-8649-4431E6622BDF}.Debug|x86.ActiveCfg = Debug|Any CPU
@@ -211,6 +219,18 @@ Global
 		{C67A3FE0-6E28-4020-8139-1BFF6CCDA8D9}.Release|x64.Build.0 = Release|Any CPU
 		{C67A3FE0-6E28-4020-8139-1BFF6CCDA8D9}.Release|x86.ActiveCfg = Release|Any CPU
 		{C67A3FE0-6E28-4020-8139-1BFF6CCDA8D9}.Release|x86.Build.0 = Release|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Debug|x64.Build.0 = Debug|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Debug|x86.Build.0 = Debug|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x64.ActiveCfg = Release|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x64.Build.0 = Release|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x86.ActiveCfg = Release|Any CPU
+		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -225,5 +245,6 @@ Global
 		{401A845E-7BC7-4D6C-8649-4431E6622BDF} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{10FAB283-37DD-4822-A3A3-4AFF53683817} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
 		{C67A3FE0-6E28-4020-8139-1BFF6CCDA8D9} = {5D20AA90-6969-D8BD-9DCD-8634F4692FDA}
+		{AF3A55B4-775B-497F-99E4-4E21768474F2} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
