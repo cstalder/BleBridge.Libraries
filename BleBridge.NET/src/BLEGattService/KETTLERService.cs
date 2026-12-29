@@ -366,10 +366,15 @@ namespace BleBridge.NET.BLEGattService
             if (value > 600)
                 value = 600;
 
+            byte[] bytes = BitConverter.GetBytes((ushort)value);
             if (_powerCharacteristic.IsWritable)
             {
-                byte[] bytes = BitConverter.GetBytes(((ushort)value));
                 LastPowerWriteStatus = await _powerCharacteristic.ReliableWriteAsync(bytes);
+                writeError = LastPowerWriteStatus != 0;
+            }
+            else if (_powerCharacteristic.IsWritableWithoutResponse)
+            {
+                LastPowerWriteStatus = await _powerCharacteristic.WriteWithoutResponseAsync(bytes);
                 writeError = LastPowerWriteStatus != 0;
             }
         }
