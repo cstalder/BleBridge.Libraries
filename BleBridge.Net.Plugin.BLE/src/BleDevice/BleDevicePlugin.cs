@@ -7,7 +7,6 @@ using BleBridge.Net.Plugin.BLE.BLEGattService;
 using Plugin.BLE.Abstractions;
 using Plugin.BLE.Abstractions.Contracts;
 using GattService = BleBridge.NET.BLEGattService.BLEGattService;
-using PluginService = global::Plugin.BLE.Abstractions.Contracts.IService;
 
 namespace BleBridge.Net.Plugin.BLE.BleDevice;
 
@@ -18,7 +17,7 @@ public sealed class BleDevicePlugin : IBLEDevice, IAsyncDisposable
     private bool _ownsConnection;
     private bool _disposed;
     private readonly List<ServicePlugin> _providers = new();
-    internal Func<PluginService, Task<PluginService>>? OpenServiceAsync { get; set; }
+    internal Func<Guid, Task>? PrepareServiceAsync { get; set; }
 
     public BleDevicePlugin(IAdapter adapter, IDevice device)
     {
@@ -51,7 +50,7 @@ public sealed class BleDevicePlugin : IBLEDevice, IAsyncDisposable
         {
             foreach (var nativeService in await _device.GetServicesAsync())
             {
-                var provider = new ServicePlugin(nativeService) { OpenServiceAsync = OpenServiceAsync };
+                var provider = new ServicePlugin(nativeService, PrepareServiceAsync);
                 _providers.Add(provider);
                 var service = BLEGattServiceFactory.Factory(provider);
                 Services.Add(service);

@@ -13,7 +13,7 @@ namespace BleBridge.Net.Plugin.BLE;
 public sealed class BLEDeviceDiscovery : IBLEDeviceDiscovery
 {
     /// <summary>Optionally opens a platform service before characteristic discovery.</summary>
-    public Func<IService, Task<IService>>? OpenServiceAsync { get; set; }
+    public Func<Guid, Task>? PrepareServiceAsync { get; set; }
 
     public Task<IReadOnlyList<BLEDeviceCandidate>> DiscoverAsync(CancellationToken cancellationToken = default)
     {
@@ -35,7 +35,7 @@ public sealed class BLEDeviceDiscovery : IBLEDeviceDiscovery
                 continue;
 
             candidates.Add(new BLEDeviceCandidate(device.Name, device.Id.ToString(), null,
-                () => new BleDevicePlugin(adapter, device) { OpenServiceAsync = OpenServiceAsync }));
+                () => new BleDevicePlugin(adapter, device) { PrepareServiceAsync = PrepareServiceAsync }));
         }
 
         candidates.Sort((a, b) => StringComparer.OrdinalIgnoreCase.Compare(a.Name, b.Name));
