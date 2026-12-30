@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <Nullable>enable</Nullable>
+    <Description>Connect BleBridge.NET to Bluetooth Low Energy devices using native Windows GATT APIs.</Description>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 

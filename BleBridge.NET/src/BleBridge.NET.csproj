@@ -4,6 +4,7 @@
 		<Nullable>enable</Nullable>
 		<LangVersion>preview</LangVersion>
 		<Company>InfoSta</Company>
+		<Description>Build BLE device sessions with shared discovery interfaces, typed GATT services and extensible device profiles.</Description>
 	</PropertyGroup>
 	<ItemGroup>
 	  <Compile Remove="SmartCard\**" />

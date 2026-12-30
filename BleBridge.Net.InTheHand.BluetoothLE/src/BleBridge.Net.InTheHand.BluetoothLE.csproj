@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
     <Nullable>enable</Nullable>
+    <Description>Discover BLE devices and access GATT services in BleBridge.NET using InTheHand.BluetoothLE.</Description>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 

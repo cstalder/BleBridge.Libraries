@@ -1,5 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <Version>0.1.0-preview.2</Version>
+    <Description>Adaptateur expérimental pour Plugin.BLE. Cette préversion n’est pas encore opérationnelle.</Description>
     <TargetFramework>netstandard2.1</TargetFramework>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>

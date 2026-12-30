@@ -5,6 +5,7 @@
 		<Nullable>enable</Nullable>
 		<LangVersion>preview</LangVersion>
 		<Company>InfoSta</Company>
+		<Description>Discover Bluetooth Low Energy device interfaces and read device paths and properties through Windows SetupAPI.</Description>
 	</PropertyGroup>
 
   <ItemGroup>
