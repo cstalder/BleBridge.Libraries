@@ -39,6 +39,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BleBridge.Tests", "Tests\Bl
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{EACCF336-706A-3CB5-E4BE-39C40D0F7B46}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BleBridge.Net.Plugin.BLE", "BleBridge.Net.Plugin.BLE\src\BleBridge.Net.Plugin.BLE.csproj", "{DC28B811-5CF8-46EE-B928-BD7DC4098599}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -231,6 +233,18 @@ Global
 		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x64.Build.0 = Release|Any CPU
 		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x86.ActiveCfg = Release|Any CPU
 		{AF3A55B4-775B-497F-99E4-4E21768474F2}.Release|x86.Build.0 = Release|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Debug|x64.Build.0 = Debug|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Debug|x86.Build.0 = Debug|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Release|x64.ActiveCfg = Release|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Release|x64.Build.0 = Release|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Release|x86.ActiveCfg = Release|Any CPU
+		{DC28B811-5CF8-46EE-B928-BD7DC4098599}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -6,6 +6,7 @@
       "BleApi.net\\src\\BleApi.net.csproj",
       "BleBridge.Net.InfoStaDev\\src\\BleBridge.Net.InfoStaDev.csproj",
       "BleBridge.Net.InTheHand.BluetoothLE\\src\\BleBridge.Net.InTheHand.BluetoothLE.csproj",
+      "BleBridge.Net.Plugin.BLE\\src\\BleBridge.Net.Plugin.BLE.csproj",
       "BleBridge.NET\\src\\BleBridge.NET.csproj"
     ]
   }
