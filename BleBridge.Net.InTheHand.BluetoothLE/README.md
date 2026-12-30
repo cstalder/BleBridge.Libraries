@@ -2,10 +2,11 @@
 
 This provider performs the same role as the [InfoStaDev provider](../BleBridge.Net.InfoStaDev/README.md). Both expose a BLE device session through `IBLEDevice`. This implementation uses `InTheHand.BluetoothLE` for device discovery and GATT access. It targets `netstandard2.1`. Scanning and GATT support depend on the application platform and the InTheHand backend.
 
-## Discover paired devices
+## List paired devices
 
 ```csharp
 using System;
+using System.Linq;
 using BleBridge.NET.BleDevice;
 using BleBridge.Net.InTheHand.BluetoothLE;
 
@@ -20,7 +21,9 @@ if (await device.InitializeAsync())
     Console.WriteLine($"{device.Services.Count} services discovered");
 ```
 
-Replace `My sensor` with the paired device name. `IBLEDeviceDiscovery` and `BLEDeviceCandidate` are defined by BleBridge.NET and shared with other discovery providers. This provider returns paired devices. [BleDeviceInTheHand](src/BleDevice/BleDeviceInTheHand.cs) discovers primary GATT services during initialization and clears its local service list when the backend reports a disconnection.
+Replace `My sensor` with the paired device name. `IBLEDeviceDiscovery` and `BLEDeviceCandidate` are defined by BleBridge.NET and shared with other discovery providers. This provider lists paired devices without a proximity scan. [BleDeviceInTheHand](src/BleDevice/BleDeviceInTheHand.cs) discovers primary GATT services during initialization and clears its local service list when the backend reports a disconnection.
+
+Call `await service.ConnectAsync()` on each selected service before accessing its characteristics. Initialization only lists primary services.
 
 ## Dependencies
 

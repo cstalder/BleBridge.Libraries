@@ -15,8 +15,13 @@ public class BleDeviceInTheHand : IBLEDevice
     private BluetoothDevice? _device;
     private List<BleBridge.NET.BLEGattService.BLEGattService> _services;
 
-    public BleDeviceInTheHand(BluetoothDevice device)
+    private readonly Func<GattService, Task>? _refreshEmptyServiceAsync;
+
+    public BleDeviceInTheHand(BluetoothDevice device) : this(device, null) { }
+
+    internal BleDeviceInTheHand(BluetoothDevice device, Func<GattService, Task>? refreshEmptyServiceAsync)
     {
+        _refreshEmptyServiceAsync = refreshEmptyServiceAsync;
         _device = device ?? throw new ArgumentNullException(nameof(device));
         Debug.WriteLine($"Nom: {_device.Name}, Id: {_device.Id}");
         _services = new List<BleBridge.NET.BLEGattService.BLEGattService>();
@@ -38,20 +43,21 @@ public class BleDeviceInTheHand : IBLEDevice
         
         Debug.WriteLine($"Nom: {_device.Name}, Id: {_device.Id}");
         
-        var services = await _device.Gatt.GetPrimaryServicesAsync();
+        var gatt = _device.Gatt;
+        await gatt.ConnectAsync();
+        var services = await gatt.GetPrimaryServicesAsync();
+        Console.WriteLine($"InTheHand | GATT connected={gatt.IsConnected}, primary services={services.Count}.");
 
         foreach (GattService service in services)
         {
             Debug.WriteLine($"    Service: {service.Uuid}");
-            IService servicePerso = new ServiceInTheHand(service);
-            BleBridge.NET.BLEGattService.BLEGattService bLEGattService = BLEGattServiceFactory.Factory(servicePerso);
-            Services.Add(bLEGattService);
-            await bLEGattService.ConnectAsync();
+            // The caller loads characteristics on demand through ConnectAsync().
+            Services.Add(BLEGattServiceFactory.Factory(new ServiceInTheHand(service, _refreshEmptyServiceAsync)));
         }
         
         
 
-        return true;
+        return Services.Count > 0;
     }
 
     public List<BleBridge.NET.BLEGattService.BLEGattService> Services => _services;
@@ -67,6 +73,7 @@ public class BleDeviceInTheHand : IBLEDevice
             _device.GattServerDisconnected -= Disconnect;
 
         ClearServices();
+        _device?.Gatt.Disconnect();
         _device = null;
     }
 

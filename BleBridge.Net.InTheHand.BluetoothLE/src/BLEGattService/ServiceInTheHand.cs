@@ -13,13 +13,17 @@ public class ServiceInTheHand : IService
     #region Private Fields
 
     private readonly GattService _service;
+    private readonly Func<GattService, Task>? _refreshEmptyServiceAsync;
 
     #endregion
 
     #region Public Constructors
 
-    public ServiceInTheHand(GattService service)
+    public ServiceInTheHand(GattService service) : this(service, null) { }
+
+    internal ServiceInTheHand(GattService service, Func<GattService, Task>? refreshEmptyServiceAsync)
     {
+        _refreshEmptyServiceAsync = refreshEmptyServiceAsync;
         _service = service;
     }
 
@@ -52,6 +56,15 @@ public class ServiceInTheHand : IService
     public async Task<List<IBLEGattCharacteristic>> GetCharacteristicsAsync()
     {
         var list = await _service.GetCharacteristicsAsync();
+        if ((list == null || list.Count == 0) && _refreshEmptyServiceAsync != null)
+        {
+            await _refreshEmptyServiceAsync(_service);
+            // Read the refreshed cache through InTheHand to retain its notification handlers.
+            list = await _service.GetCharacteristicsAsync();
+        }
+        if (list == null)
+            throw new InvalidOperationException($"Could not open GATT service {CharacteristicUuid}.");
+
         var result = list.Select(c => new BleGattCharacteristic(c)).ToList();
         foreach (BleGattCharacteristic bleGattCharacteristicInTheHand in result)
         {

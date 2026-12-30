@@ -9,9 +9,12 @@ using InTheHand.Bluetooth;
 
 namespace BleBridge.Net.InTheHand.BluetoothLE;
 
-/// <summary>Discovers paired BLE devices through InTheHand Bluetooth.</summary>
+/// <summary>Lists paired BLE devices through InTheHand Bluetooth.</summary>
 public sealed class BLEDeviceDiscovery : IBLEDeviceDiscovery
 {
+    /// <summary>Optional platform refresh when a service returns no characteristics.</summary>
+    public Func<GattService, Task>? RefreshEmptyServiceAsync { get; set; }
+
     public async Task<IReadOnlyList<BLEDeviceCandidate>> DiscoverAsync(
         CancellationToken cancellationToken = default)
     {
@@ -29,7 +32,7 @@ public sealed class BLEDeviceDiscovery : IBLEDeviceDiscovery
                 device.Name,
                 device.Id,
                 null,
-                () => new BleDeviceInTheHand(device)));
+                () => new BleDeviceInTheHand(device, RefreshEmptyServiceAsync)));
         }
 
         var uniqueCandidates = new List<BLEDeviceCandidate>();
