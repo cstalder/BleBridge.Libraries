@@ -30,7 +30,7 @@ foreach (var device in devices)
 
 Console.WriteLine($"******************************************************************************************");
 
-foreach (var device in BledDevicesHelper.GetBluetoothLightEnergieDevices())
+foreach (var device in WindowsBleDeviceEnumerator.EnumerateBluetoothLeDevices())
 {
     Console.WriteLine($"BleBridge.NET: {device.PropertyFriendlyName} ({device.DevicePath})");
 }

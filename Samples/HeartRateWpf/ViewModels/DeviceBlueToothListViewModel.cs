@@ -3,8 +3,7 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 #if !KETTLER_LOCAL
-using BleBridge.Net.InfoStaDev.BleDevice;
-using DeviceDiscovery = BleBridge.Net.InfoStaDev.BledDevicesHelper;
+using DeviceDiscovery = BleBridge.Net.InfoStaDev.BLEDeviceDiscovery;
 #endif
 using BleBridge.NET;
 using BleBridge.NET.BLEGattService;
@@ -41,12 +40,12 @@ namespace HeartRateWpf.ViewModels
 #if KETTLER_LOCAL
             var device = BleBridge.Net.Kettler.BledDevicesHelper.GetBleDeviceByName(sensorName);
 #else
-            var info = DeviceDiscovery.GetBLEDevices()
-                .FirstOrDefault(candidate => candidate.PropertyFriendlyName == sensorName);
-            if (info is null)
+            var discovered = await new DeviceDiscovery().DiscoverAsync();
+            var candidate = discovered.FirstOrDefault(item => item.Name == sensorName);
+            if (candidate is null)
                 return;
 
-            var device = new BLEDevice(info);
+            var device = candidate.CreateDevice();
 #endif
             if (!await device.InitializeAsync())
                 return;

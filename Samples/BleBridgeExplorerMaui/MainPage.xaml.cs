@@ -24,7 +24,7 @@ namespace BleBridgeExplorerMaui
         ////private async void OnScanDevicesClicked(object sender, EventArgs e)
         ////{
         ////    _devices.Clear();
-        ////    _devices.AddRange(BledDevicesHelper.GetBluetoothLightEnergieDevices());
+        ////    _devices.AddRange(WindowsBleDeviceEnumerator.EnumerateBluetoothLeDevices());
 
         ////    ////_adapter.DeviceDiscovered += (s, a) =>
         ////    ////{
